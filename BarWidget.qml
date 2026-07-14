@@ -4,6 +4,8 @@ import Quickshell
 import qs.Commons
 import qs.Widgets
 import Quickshell.Services.Mpris
+// import "lyrics.js" as LyricsStore
+
 
 Item {
   id: root
@@ -25,7 +27,7 @@ Item {
   readonly property real contentWidth: isBarVertical ? capsuleHeight : layout.implicitWidth + Style.marginM * 2
   readonly property real contentHeight: isBarVertical ? layout.implicitHeight + Style.marginM * 2 : capsuleHeight
 
-property MprisPlayer player: Mpris.players.values[1] ?? null
+  property MprisPlayer player: Mpris.players.values[1] ?? null
 // property string lyrics: ""
 // property string trackTitle: player ? player.trackTitle : "No track playing"
 // property string trackArtist: player ? player.trackArtist : "Unknown Artist"
@@ -71,21 +73,19 @@ property MprisPlayer player: Mpris.players.values[1] ?? null
 //     xhr.send()
 // }
 
-Component.onCompleted: {
-    getLyrics()
-}
+  Component.onCompleted: {
+      pluginApi.mainInstance.getLyrics();
+  }
 
-Connections {
+  Connections {
     target: player
-    function onMetadataChanged() {
-        LyricsStore.updateTrack(
-            mprisPlayer.artist,
-            mprisPlayer.title,
-            mprisPlayer.album,
-            mprisPlayer.length
-        )
+
+    onPostTrackChanged: {
+      pluginApi.mainInstance.clearLyrics();
+      pluginApi.mainInstance.getLyrics();
     }
-}
+      
+  }
   implicitWidth: contentWidth
   implicitHeight: contentHeight
 

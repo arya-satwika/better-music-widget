@@ -1,2 +1,4 @@
-[ ] fetch ONLY when the track changes
-[X] fetching lrclib
+- [X] fetch ONLY when the track changes
+- [X] fetching lrclib
+- [ ] have lyrics sync to duration
+- [X] have shared state between bar widget and panel
